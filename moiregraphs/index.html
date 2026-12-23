@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head><link rel="icon" href="data:,">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoireGraphs</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="ma-network.js"></script>
+  <script defer src="layout.js"></script>
+  <script defer src="graphs.js"></script>
+  <script defer src="ui.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" style="color:inherit" href="../" aria-label="Back to VIDI archive" title="Back to VIDI archive">
+      <svg viewBox="0 0 42 42" width="39" height="39" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <circle cx="21" cy="21" r="18"/><circle cx="21" cy="15" r="12"/><circle cx="21" cy="27" r="12"/>
+        <circle cx="15" cy="21" r="12"/><circle cx="27" cy="21" r="12"/><circle cx="21" cy="21" r="3.4" fill="currentColor"/>
+      </svg>MoireGraphs
+    </a>
+    <span class="sep"></span>
+    <div class="chooser">
+      <button id="choose" aria-expanded="false" aria-controls="menu"></button>
+      <div id="menu" hidden></div>
+    </div>
+    <nav>
+      <button id="source" title="Compare with the paper"><i data-icon="book"></i><span>Paper</span></button>
+      <button id="guide" title="Interaction guide"><i data-icon="help"></i><span>Guide</span></button>
+      <span class="sep"></span>
+      <button id="wide" title="Expand graph" aria-label="Expand graph"><i data-icon="expand"></i></button>
+    </nav>
+  </header>
+  <main>
+    <section id="stage" aria-label="Interactive radial graph">
+      <div class="toolbar">
+        <div id="modes" role="group" aria-label="Group by"></div>
+        <button id="reset" title="Restore initial focus, strength and rotation"><i data-icon="reset"></i>Reset view</button>
+      </div>
+      <div id="plot">
+        <canvas aria-hidden="true"></canvas>
+        <div id="nodes"></div>
+      </div>
+      <div id="tooltip" hidden></div>
+      <footer>
+        <span id="stats"></span>
+        <div class="hint"><span><i data-icon="pointer"></i>Click to focus</span><span><i data-icon="rotate"></i>Drag to rotate</span></div>
+      </footer>
+    </section>
+    <aside>
+      <section id="focusPanel">
+        <h2><i data-icon="focus"></i>Focus node</h2>
+        <button id="preview" title="View larger image" aria-label="View larger image"></button>
+        <div id="details" aria-live="polite"></div>
+      </section>
+      <section id="controls">
+        <h2><i data-icon="sliders"></i>Layout</h2>
+        <label for="strength">Focus strength <output id="strengthOut"></output></label>
+        <input type="range" id="strength" title="Double-click for the paper’s 25% default" min="0" max="100" step="1">
+        <label for="rotation">Rotation <output id="rotationOut"></output></label>
+        <input type="range" id="rotation" min="-180" max="180" step="1">
+        <label class="switch" id="extraLabel">Non-tree edges<input type="checkbox" id="extra" role="switch"></label>
+      </section>
+      <button id="about"><i data-icon="info"></i>Dataset notes<i data-icon="right"></i></button>
+    </aside>
+  </main>
+  <dialog><div class="dialogTop"><h2 id="dialogTitle"></h2><button id="close" title="Close" aria-label="Close"><i data-icon="close"></i></button></div><div id="content"></div></dialog>
+</body>
+</html>
